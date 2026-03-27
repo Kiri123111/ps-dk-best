@@ -1,0 +1,53 @@
+local izi = require("common/izi_sdk")
+local enums = require("common/enums")
+
+local spell = izi.spell
+local buff_db = enums.buff_db or {}
+
+---@class unholy_dk_izi_mvp_spells
+local SPELLS = {
+    FESTERING_STRIKE = spell(85948),
+    FESTERING_SCYTHE = spell(455397, 458128),
+    SCOURGE_STRIKE = spell(55090),
+    CLAWING_SHADOWS = spell(207311),
+    DEATH_COIL = spell(47541),
+    EPIDEMIC = spell(207317),
+    OUTBREAK = spell(77575),
+    ARMY_OF_THE_DEAD = spell(42650),
+    DARK_TRANSFORMATION = spell(1233448, 63560),
+    SOUL_REAPER = spell(343294),
+    PUTREFY = spell(1247378),
+}
+
+local BUFFS = {
+    VIRULENT_PLAGUE = buff_db.VIRULENT_PLAGUE or 191587,
+    SUDDEN_DOOM = buff_db.SUDDEN_DOOM or 81340,
+    DARK_TRANSFORMATION = buff_db.DARK_TRANSFORMATION or 1233448,
+    FORBIDDEN_KNOWLEDGE = buff_db.FORBIDDEN_KNOWLEDGE,
+    FESTERING_WOUND = buff_db.FESTERING_WOUND,
+    FESTERING_SCYTHE = buff_db.FESTERING_SCYTHE,
+    FESTERING_SCYTHE_DEBUFF = buff_db.FESTERING_SCYTHE_DEBUFF or 1241077,
+    REAPING = buff_db.REAPING or 1242654,
+    LESSER_GHOUL_READY = buff_db.LESSER_GHOUL_READY or 1254252,
+}
+
+local CONSTANTS = {
+    VIRULENT_PLAGUE_BASE_SEC = 13.5,
+    VIRULENT_PLAGUE_PANDEMIC_SEC = 13.5 * 0.30,
+    VIRULENT_PLAGUE_PANDEMIC_MS = 13.5 * 0.30 * 1000,
+    DEFAULT_AOE_THRESHOLD = 4,
+    MELEE_ENEMY_SCAN_RANGE = 12,
+    GENERAL_ENEMY_SCAN_RANGE = 30,
+    MIN_ARMY_TTD = 12,
+    MIN_DARK_TRANSFORMATION_TTD = 8,
+}
+
+if BUFFS.VIRULENT_PLAGUE then
+    SPELLS.OUTBREAK:track_debuff(BUFFS.VIRULENT_PLAGUE)
+end
+
+return {
+    SPELLS = SPELLS,
+    BUFFS = BUFFS,
+    CONSTANTS = CONSTANTS,
+}
